@@ -1,8 +1,7 @@
 <<<<<<< HEAD
 # 🧠 AI-Powered Process Scheduler
 =======
-﻿# 🧠 AI-Powered Process Scheduler
->>>>>>> 364f78d (Add aging, psutil live monitoring, and Chart.js comparison dashboards)
+﻿
 
 A **web-based CPU scheduling simulator** that enhances classical operating system scheduling algorithms using **Machine Learning–based burst time prediction**, **starvation-preventing priority aging**, **live OS telemetry capture via `psutil`**, and **interactive Chart.js comparison dashboards**.
 
