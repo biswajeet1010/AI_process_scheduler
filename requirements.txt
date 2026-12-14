@@ -1,0 +1,9 @@
+Flask
+flask-cors
+numpy
+pandas
+scikit-learn
+stable-baselines3
+shimmy>=2.0
+joblib
+psutil

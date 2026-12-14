@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>AI Process Scheduler</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Custom Gantt / App CSS -->
+    <link rel="stylesheet" href="/static/css/gantt.css" />
+
+    <!-- Chart.js for Algorithm Comparison Dashboard -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+
+<body class="bg-light">
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm fixed-top">
+        <div class="container">
+            <span class="navbar-brand fw-semibold">
+                AI Process Scheduler
+            </span>
+
+            <div class="ms-auto">
+                <button id="btn-case1" class="btn btn-primary btn-sm me-2" onclick="showCase(1)">
+                    Basic Scheduler
+                </button>
+
+                <button id="btn-case2" class="btn btn-outline-primary btn-sm" onclick="showCase(2)">
+                    AI Scheduler
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= MAIN ================= -->
+    <main class="container" style="padding-top: 90px; padding-bottom: 40px;">
+
+        <!-- ================= CASE 1: BASIC SCHEDULER ================= -->
+        <div id="case1">
+            <div class="card shadow-sm mb-5">
+                <div class="card-body">
+
+                    <h4 class="mb-3">
+                        Basic Process Scheduler
+                    </h4>
+                    <p class="text-muted mb-4">
+                        Standard CPU scheduling algorithms without AI optimization
+                    </p>
+
+                    <form id="scheduler-form-case1">
+
+                        <table class="table table-bordered align-middle">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th>PID</th>
+                                    <th>Arrival Time</th>
+                                    <th>Burst Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="process-body-case1"></tbody>
+                        </table>
+
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <button type="button" class="btn btn-primary" onclick="addProcess('case1')">
+                                Add Process
+                            </button>
+                            <button type="button" class="btn btn-warning" onclick="deleteLast('case1')">
+                                Delete Last
+                            </button>
+                            <button type="button" class="btn btn-danger" onclick="clearAll('case1')">
+                                Clear All
+                            </button>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Scheduling Algorithm</label>
+                            <select class="form-select" id="algorithm-case1" onchange="handleAlgorithmChange('case1')">
+                                <option value="fcfs">FCFS</option>
+                                <option value="sjf">SJF</option>
+                                <option value="round_robin">Round Robin</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3" id="quantum-div-case1" style="display:none;">
+                            <label class="form-label">
+                                Quantum Time (Round Robin)
+                            </label>
+                            <input type="number" class="form-control" id="quantum-case1" value="4" />
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="submit" class="btn btn-success">
+                                ▶ Run Scheduler
+                            </button>
+                            <button type="button" id="btn-compare-case1" class="btn btn-dark">
+                                📊 Compare Basic Algorithms
+                            </button>
+                        </div>
+                    </form>
+
+                    <hr />
+                    <div id="output-case1"></div>
+
+                    <!-- ================= CASE 1 COMPARISON DASHBOARD ================= -->
+                    <div id="comparison-dashboard-case1" class="mt-4" style="display:none;">
+                        <h5 class="mb-3">📊 Basic Scheduler Comparison</h5>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card p-3 shadow-sm">
+                                    <h6 class="text-center mb-2">Avg Waiting &amp; Turnaround Time</h6>
+                                    <canvas id="case1TimeChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card p-3 shadow-sm">
+                                    <h6 class="text-center mb-2">CPU Utilization &amp; Throughput</h6>
+                                    <canvas id="case1EfficiencyChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= CASE 2: AI SCHEDULER ================= -->
+        <div id="case2" style="display:none;">
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <h4 class="mb-3">
+                        AI-Powered Process Scheduler
+                    </h4>
+                    <p class="text-muted mb-4">
+                        ML burst prediction + dynamic priority scheduling with aging &amp; live OS capture
+                    </p>
+
+                    <form id="scheduler-form-case2">
+
+                        <table class="table table-bordered align-middle">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th>PID</th>
+                                    <th>Arrival</th>
+                                    <th>IO Write</th>
+                                    <th>Ctx Switch</th>
+                                    <th>CPU %</th>
+                                    <th>IO Read</th>
+                                    <th>Read Cnt</th>
+                                    <th>Write Cnt</th>
+                                </tr>
+                            </thead>
+                            <tbody id="process-body-case2"></tbody>
+                        </table>
+
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <button type="button" class="btn btn-primary" onclick="addProcess('case2')">
+                                Add Process
+                            </button>
+                            <button type="button" class="btn btn-warning" onclick="deleteLast('case2')">
+                                Delete Last
+                            </button>
+                            <button type="button" class="btn btn-danger" onclick="clearAll('case2')">
+                                Clear All
+                            </button>
+                            <button type="button" id="btn-live-processes" class="btn btn-info text-white">
+                                Fetch Live Processes
+                            </button>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="aging-factor-case2" class="form-label">
+                                Aging Factor (priority reduction per unit wait time; 0 = off)
+                            </label>
+                            <input
+                                type="number"
+                                step="0.1"
+                                min="0"
+                                class="form-control"
+                                id="aging-factor-case2"
+                                value="0.3"
+                            />
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="submit" class="btn btn-success">
+                                ▶ Run AI Scheduler
+                            </button>
+                            <button type="button" id="btn-compare-all" class="btn btn-dark">
+                                📊 Compare All Algorithms
+                            </button>
+                        </div>
+                    </form>
+
+                    <hr />
+                    <div id="output-case2"></div>
+
+                    <!-- ================= CASE 2 COMPARISON DASHBOARD ================= -->
+                    <div id="comparison-dashboard" class="mt-4" style="display:none;">
+                        <h4 class="mb-3">📊 Algorithm Comparison Dashboard</h4>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card p-3 shadow-sm">
+                                    <h6 class="text-center mb-2">Waiting &amp; Turnaround Time (Lower is Better)</h6>
+                                    <canvas id="timeComparisonChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card p-3 shadow-sm">
+                                    <h6 class="text-center mb-2">CPU Utilization &amp; Throughput (Higher is Better)</h6>
+                                    <canvas id="efficiencyComparisonChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- JS -->
+    <script type="module" src="/static/js/main.js"></script>
+
+</body>
+
+</html>

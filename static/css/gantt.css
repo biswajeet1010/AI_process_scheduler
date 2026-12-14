@@ -1,0 +1,33 @@
+.gantt-container {
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+.gantt {
+  display: flex;
+  align-items: center;
+  border: 1px solid #333;
+  height: 60px;
+  font-weight: 600;
+}
+
+.gantt-block {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  border-right: 1px solid #fff;
+  color: white;
+  font-size: 14px;
+}
+
+.gantt-time {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.gantt-time span {
+  transform: translateX(-50%);
+}
